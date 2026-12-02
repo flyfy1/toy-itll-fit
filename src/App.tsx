@@ -140,9 +140,8 @@ export default function App() {
           const k = visit.slams
           const big = round >= 7 || (round >= 4 && !visit.bigPeak)
           if (round >= 4 && round < 7) visit.bigPeak = true
-          // round 7: the lid stays down, so after the dust; earlier rounds: after the lid has risen and Mum's next
-          // thing has slid in
-          window.setTimeout(() => (big ? sharePeak('pack', p) : peakEvery('pack', k, p)), round >= 7 ? 950 : 1750)
+          // once the dip, the dust, the lid's rise and Mum's next thing sliding in are all over and the browser is idle
+          g.whenIdle(() => (big ? sharePeak('pack', p) : peakEvery('pack', k, p)))
         },
         onDone(moves, ms, hints, replay) {
           setDone(true)

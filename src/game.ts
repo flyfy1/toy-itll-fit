@@ -74,6 +74,8 @@ export interface GameApi {
   eggsAt(): readonly [number, number] | null
   orangesAt(): readonly [number, number] | null
   pillAt(): readonly [number, number]
+  /** run once nothing moves and the browser is idle */
+  whenIdle(f: () => void): void
   dispose(): void
 }
 
@@ -184,6 +186,8 @@ export function startGame(host: HTMLElement, hooks: GameHooks, words: Words, fla
   let raf = 0
   let lastSnap: HTMLCanvasElement | null = null
   let readySnap: HTMLCanvasElement | null = null
+  let readySig = ''
+  let disposed = false
   const frameMs: number[] = []
 
   const sinkTarget = () => SINK * [...pcs.values()].filter((p) => p.inBoot).length
@@ -511,6 +515,19 @@ export function startGame(host: HTMLElement, hooks: GameHooks, words: Words, fla
     (flag !== null && now < flag.until + 30) ||
     now < blinkUntil + 30
   const busy = () => !!held || animating()
+  /** run `f` once nothing moves and the browser is idle (the card's picture and the card itself are drawn then) */
+  function whenIdle(f: () => void) {
+    const ric = (window as unknown as { requestIdleCallback?: (f: () => void, o?: object) => number }).requestIdleCallback
+    const poll = () => {
+      if (disposed) return
+      if (busy()) return void window.setTimeout(poll, 120)
+      const go = () => (busy() ? window.setTimeout(poll, 120) : f())
+      if (ric) ric(go, { timeout: 800 })
+      else window.setTimeout(go, 60)
+    }
+    poll()
+  }
+  const bootSig = () => JSON.stringify(boot())
   const tick = () => {
     raf = 0
     now = performance.now()
@@ -561,14 +578,11 @@ export function startGame(host: HTMLElement, hooks: GameHooks, words: Words, fla
       // the card's picture (the full boot, lid up) is taken while idle once the boot is ready, not in the slam's
       // first frame: copying both layers at device resolution cost one 80 ms frame there under a 4x throttle
       readySnap = null
-      if (on && !SHOT) {
-        const ric = (window as unknown as { requestIdleCallback?: (f: () => void, o?: object) => number }).requestIdleCallback
-        const take = () => {
-          if (shutReady && lid === 'open' && !held) readySnap = crop()
-        }
-        if (ric) ric(take, { timeout: 600 })
-        else window.setTimeout(take, 120)
-      }
+      if (on && !SHOT) whenIdle(() => {
+        if (!shutReady || lid !== 'open' || held) return
+        readySnap = crop()
+        readySig = bootSig()
+      })
     }
   }
 
@@ -587,8 +601,8 @@ export function startGame(host: HTMLElement, hooks: GameHooks, words: Words, fla
       return
     }
     // the card's picture: the full boot, lid still up, just before the slam (taken while idle; crop() only if the
-    // pill was tapped within the idle callback's wait)
-    lastSnap = readySnap ?? crop()
+    // pill was tapped before that, or the boot changed since)
+    lastSnap = readySnap && readySig === bootSig() ? readySnap : crop()
     readySnap = null
     lid = 'closing'
     lidT0 = now
@@ -1033,7 +1047,9 @@ export function startGame(host: HTMLElement, hooks: GameHooks, words: Words, fla
     eggsAt: () => pcAt('E'),
     orangesAt: () => pcAt('G'),
     pillAt: () => toScreen(195, 150 + dy()),
+    whenIdle,
     dispose() {
+      disposed = true
       cancelAnimationFrame(raf)
       clearTimeout(hintTimer)
       clearTimeout(blinkTimer)
