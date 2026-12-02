@@ -134,12 +134,15 @@ export default function App() {
           act('slam')
           track('slam', { round, moves, ms: Math.min(3600000, ms) })
           // peaks: the last shut; before it, the first shut of round 4 or later; otherwise every so often
+          // the picture was taken before the slam; the card itself is drawn once the dip and the dust are over
+          // (drawing it at contact cost one 70-80 ms frame in the bounce under a 4x throttle)
           const p = { snap: g.snapshot(), data: { n: st.n, m: st.m, h: st.h } }
-          if (round >= 7) sharePeak('pack', p)
-          else if (round >= 4 && !visit.bigPeak) {
-            visit.bigPeak = true
-            sharePeak('pack', p)
-          } else peakEvery('pack', visit.slams, p)
+          const k = visit.slams
+          const big = round >= 7 || (round >= 4 && !visit.bigPeak)
+          if (round >= 4 && round < 7) visit.bigPeak = true
+          // round 7: the lid stays down, so after the dust; earlier rounds: after the lid has risen and Mum's next
+          // thing has slid in
+          window.setTimeout(() => (big ? sharePeak('pack', p) : peakEvery('pack', k, p)), round >= 7 ? 950 : 1750)
         },
         onDone(moves, ms, hints, replay) {
           setDone(true)

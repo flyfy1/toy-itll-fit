@@ -90,6 +90,11 @@ interface Layout {
 export function layoutFor(W: number, H: number): Layout {
   const dpr = Math.min(window.devicePixelRatio || 1, SHOT ? 8 : 2)
   // scaled by height (capped at 1.6) and centred; on a narrow phone never wider than the car and the ground's clamp
+  if (SHOT === 'og') {
+    // the link preview: the car large and to the right of the title card, scene y 40–490 filling the height
+    const k = H / 450
+    return { W, H, k, dpr, ox: (W * 0.72) / k - 195, oy: -40, RW: W / k, RH: H / k }
+  }
   const k = Math.min(H / 844, 1.6, W / 380)
   const ox = (W / k - 390) / 2
   return { W, H, k, dpr, ox, oy: 0, RW: W / k, RH: H / k }
@@ -178,6 +183,7 @@ export function startGame(host: HTMLElement, hooks: GameHooks, words: Words, fla
   let freeze = !!SHOT
   let raf = 0
   let lastSnap: HTMLCanvasElement | null = null
+  let readySnap: HTMLCanvasElement | null = null
   const frameMs: number[] = []
 
   const sinkTarget = () => SINK * [...pcs.values()].filter((p) => p.inBoot).length
@@ -552,6 +558,17 @@ export function startGame(host: HTMLElement, hooks: GameHooks, words: Words, fla
       shutReady = on
       hooks.onShutReady?.(on)
       wake()
+      // the card's picture (the full boot, lid up) is taken while idle once the boot is ready, not in the slam's
+      // first frame: copying both layers at device resolution cost one 80 ms frame there under a 4x throttle
+      readySnap = null
+      if (on && !SHOT) {
+        const ric = (window as unknown as { requestIdleCallback?: (f: () => void, o?: object) => number }).requestIdleCallback
+        const take = () => {
+          if (shutReady && lid === 'open' && !held) readySnap = crop()
+        }
+        if (ric) ric(take, { timeout: 600 })
+        else window.setTimeout(take, 120)
+      }
     }
   }
 
@@ -569,8 +586,10 @@ export function startGame(host: HTMLElement, hooks: GameHooks, words: Words, fla
       wake()
       return
     }
-    // the card's picture: the full boot, lid still up, just before the slam
-    lastSnap = crop()
+    // the card's picture: the full boot, lid still up, just before the slam (taken while idle; crop() only if the
+    // pill was tapped within the idle callback's wait)
+    lastSnap = readySnap ?? crop()
+    readySnap = null
     lid = 'closing'
     lidT0 = now
     shutReady = false
@@ -990,7 +1009,11 @@ export function startGame(host: HTMLElement, hooks: GameHooks, words: Words, fla
   // hooks for the perf script and the stills (no user data)
   ;(window as unknown as { __pack: unknown }).__pack = {
     frameMs,
-    state: () => ({ round, moves, lid, boot: boot(), ground: groundZ.map((id) => ({ id, x: pcs.get(id)!.px, y: pcs.get(id)!.py })) }),
+    state: () => ({
+      round, moves, lid, hints, sink: dy(), order: ord, boot: boot(),
+      ground: groundZ.filter((id) => pcs.get(id)!.here).map((id) => { const p = pcs.get(id)!; return { id, x: p.px, y: p.py, w: p.w * CELL, h: p.h * CELL } }),
+      busy: busy(),
+    }),
   }
   hooks.onCount?.(count(), moves)
   checkReady()
