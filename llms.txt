@@ -1,0 +1,84 @@
+# It'll Fit
+
+> The end of the New Year visit, the car in the yard with its boot open. Drag your suitcase and backpack in and slam the lid. Mum brings eggs. Then oil, rice, a net bag of mandarins, a jar of pickles and, last, a live chicken in a basket. Nothing may sit on the eggs, the oil stays upright, the jar goes on the floor and the chicken needs air. By the seventh round the boot is exactly full. Mum says the back seat is still empty. A tiny packing puzzle, no timer, no sign-up.
+
+It'll Fit (塞得下 (zh-CN), Sí Que Cabe (es), Ça Rentre (fr), まだ入る (ja)) is a free browser toy at https://pack.integ.life/ by Integ Life. It opens straight into play: no sign-up, no download, no ads, no tutorial. It works with a mouse or a touchscreen on phones, tablets and computers.
+
+## How to play
+
+1. Drag each thing from the ground into the boot. Tap the suitcase or the rice to stand it up or lay it down.
+2. Things may not overlap. A red outline and a word say which rule a drop breaks.
+3. When everything is in, tap "Shut the boot" or swipe the lid down. Then Mum brings one more thing. With something still on the ground, the lid only comes halfway.
+4. Seven rounds. In the last one the boot is exactly full, so you may need to take things out and rebuild it. Stuck for a while from round five, and Dad offers a hint.
+5. Share your packing list; when all eight fit, the link shows your friend how many moves you took.
+
+## Facts
+
+- URL: https://pack.integ.life/
+- Price: free
+- Platforms: any modern web browser (desktop and mobile)
+- Languages: English, 简体中文 (Simplified Chinese), Español, Français and 日本語 (Japanese), picked from the browser language (default English)
+- Sound: synthesised live with the Web Audio API; vibration on Android
+- Made by: Integ Life (https://integ.life/), first published 2026-12-03
+
+## FAQ
+
+**Is every round possible?**
+Yes. Every round has many ways to fit, and the last one has 120.
+
+**Is there a time limit?**
+No. There is no timer, no fail state and no par; the moves only go on the card.
+
+**Is It'll Fit free?**
+Yes. It is free, with no sign-up, no download and no ads. It runs in any modern browser on phones, tablets and computers.
+
+**Does it have sound and vibration?**
+Yes. Picking things up, the thud of each one landing (a suitcase, a soft bag, a glass jar), the refusal, the turn, the heavy slam of the boot and the chicken's cluck are synthesised live with the Web Audio API; there are no audio files. On Android phones the drops, a refusal and the slam are also short vibrations; iPhone browsers do not support web vibration.
+
+**Which languages does it support?**
+English, 简体中文 (Simplified Chinese), Español, Français and 日本語 (Japanese). The language is picked automatically from your browser settings; any other language falls back to English.
+
+**Who made it?**
+Integ Life (integ.life). It'll Fit is one of 36 small stress-relief toys, together with Charge Burst, Void Harvest, Glass Smash, Chain Pop, Knock on Wood, Lap Cat, Squishy Bun, Scratch That, Peel Off, Give It a Twirl, Tablecloth Trick, Smooth as Silk, Crispy Squish, Rubber Stamp, Perfect Pour, Light the Fuse, Zip It, Knife Skills, The Middle Scoop, Skipping Stones, Roll It Out, Worry Walnuts, Snip and Unfold, Pass It Down, Unbothered, Sweep Up, Blow on It, Keep Cool, Wind It Up, Fogged Up, Thread the Needle, Clean Break, Tangled Again, Keep It Up, Still Up?. More games are at games.integ.life.
+
+**Is any personal data collected?**
+No account and no personal data. At most, anonymous usage statistics (page views and play counts) are collected.
+
+## Related
+
+- [Charge Burst](https://charge.integ.life/): Hold to annoy a pufferfish until it puffs up and blows its spines off.
+- [Void Harvest](https://void.integ.life/): Your cursor is a black hole: swallow the socks, receipts, client emails and Monday. Sometimes it gives one sock back.
+- [Glass Smash](https://smash.integ.life/): Smash a pane of glass with the word you hate written on it.
+- [Chain Pop](https://pop.integ.life/): A sheet of parcel bubble wrap that never runs out. One bubble refuses to pop.
+- [Knock on Wood](https://knock.integ.life/): Tap a wooden fish. Merit +1.
+- [Lap Cat](https://purr.integ.life/): Pet a soft, purring cat on your screen. Mind the belly.
+- [Squishy Bun](https://squish.integ.life/): Squeeze a soft mochi bun. It slowly forgives you.
+- [Scratch That](https://scratch.integ.life/): Scratch the silver off a card. Win a nap.
+- [Peel Off](https://peel.integ.life/): Peel the film off a brand-new phone. Then try to put the film down.
+- [Give It a Twirl](https://twirl.integ.life/): A new skirt on a dress form. Swipe to spin it and watch the hem fly out flat.
+- [Tablecloth Trick](https://yoink.integ.life/): Whip a silk tablecloth out from under Mum's bowls. Fast, or everything goes with it.
+- [Smooth as Silk](https://silk.integ.life/): A silk curtain at an open window. Drag it, let go, watch it fall back.
+- [Crispy Squish](https://crunch.integ.life/): Crack the fried crust off a squishy. Three minutes in the fryer, three seconds in your hand.
+- [Rubber Stamp](https://stamp.integ.life/): Swipe a memo away. The stamp does the rest.
+- [Perfect Pour](https://pour.integ.life/): Pour a beer at a night-market table. Hold to pour, tilt the glass, aim for seven parts beer to three parts foam.
+- [Light the Fuse](https://boom.integ.life/): Strike a match, carry the flame, light a string of firecrackers where they are banned.
+- [Zip It](https://zip.integ.life/): Pull a zip. Hear every tooth.
+- [Knife Skills](https://chop.integ.life/): A cleaver, a cucumber and a chef who grades how thin and even your slices are.
+- [The Middle Scoop](https://scoop.integ.life/): Half a watermelon and a spoon. Eat the middle scoop, or leave it for someone.
+- [Skipping Stones](https://skip.integ.life/): Skip stones across a lake at dusk. Skip the things you keep skipping.
+- [Roll It Out](https://roll.integ.life/): Roll out dumpling wrappers. Every stroke shapes the dough for good, and Mum names what you made.
+- [Worry Walnuts](https://pan.integ.life/): Circle your finger to roll a pair of collector's walnuts. One lap counts as a day; they darken for good.
+- [Snip and Unfold](https://snip.integ.life/): Cut a folded square of red paper, unfold it, and every cut is there eight times. Then it goes on the window under Grandma's.
+- [Pass It Down](https://clack.integ.life/): A Newton's cradle labelled with the org chart. Pull the boss; the middle does not move; only Me flies.
+- [Unbothered](https://stack.integ.life/): Stack mandarins labelled with your week on a capybara's flat head. It does not react. Not even when they fall.
+- [Sweep Up](https://sweep.integ.life/): Grandma's floor after the relatives leave. Sweep the seed shells into the dustpan, except the line in front of it, which never goes in.
+- [Blow on It](https://cart.integ.life/): The cartridge will not start. Take it out, blow on the contacts, push it back in, switch on. It works. Nobody knows why.
+- [Keep Cool](https://fan.integ.life/): Relatives' questions land on the desk as paper tags. Spread the folding fan, wave them away, slap it shut.
+- [Wind It Up](https://hop.integ.life/): Wind a tin frog and let go. Three turns stops it on the chalk line down the school desk; more and your deskmate complains.
+- [Fogged Up](https://fog.integ.life/): Draw on a fogged bus window in the evening rush. The water runs down through your drawing, and the fog grows back.
+- [Thread the Needle](https://thread.integ.life/): Grandma says your eyes are young. Bring the shaking thread end slowly to the eye of the needle.
+- [Clean Break](https://split.integ.life/): Pull a pair of disposable chopsticks apart. Where you hold and how fast you pull decide the break: clean, or one fat, one thin.
+- [Tangled Again](https://knot.integ.life/): Wired earphones in a tangle on a metro bench. Drag the bends until nothing crosses; three seconds in a pocket and they are tangled again.
+- [Keep It Up](https://kick.integ.life/): Ten minutes between classes. Tap under the falling feather shuttlecock to kick it back up, and keep the count going.
+- [Still Up?](https://sneak.integ.life/): Reading on your phone under the quilt. Hold to read, and go dark when the corridor light comes on under the door.
+- [Integ Games](https://games.integ.life/): more browser games
